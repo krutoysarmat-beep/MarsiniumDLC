@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Roboto,Arial,sans-serif;color:#fff}
+body{background:linear-gradient(180deg,#2a2a38,#0c0c10) center/cover no-repeat}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.gear{position:absolute;right:16px;top:38px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.title{position:absolute;left:6%;right:6%;top:41%;padding:14px 0;border-radius:20px;text-align:center;font-size:13vw;font-weight:800;color:rgba(170,190,255,.18);-webkit-text-stroke:1.5px rgba(190,210,255,.95);text-shadow:0 0 14px rgba(150,170,255,.55);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);animation:in 1s ease-out .2s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.slot{position:absolute;left:0;right:0;top:57%;display:flex;flex-direction:column;align-items:center}
+.start{width:42vw;height:11vw;min-height:44px;border-radius:30px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(135deg,#6a7bf0,#a265d8);color:#fff;font-size:14px;font-weight:700;letter-spacing:2px;box-shadow:0 0 22px rgba(140,110,240,.6);animation:pulse 2s ease-in-out infinite}
+.start:active{transform:scale(.96)}
+@keyframes pulse{50%{box-shadow:0 0 34px rgba(160,110,240,.9)}}
+.prog{display:none;width:60%}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#7a8bff,#c07af0)}
+.label{margin-top:8px;text-align:center;font-size:11px;color:rgba(255,255,255,.8)}
+</style></head>
+<body>
+<div class="shade"></div>
+<div class="gear" id="gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="6" stroke-width="2.2"/><circle cx="12" cy="12" r="8.8" stroke-width="2.4" stroke-dasharray="2.9 2.6"/><circle cx="12" cy="12" r="2.2" stroke-width="1.6"/></svg></div>
+<div class="title">Marsinium</div>
+<div class="slot">
+  <button class="start" id="btn">СТАРТ</button>
+  <div class="prog" id="prog"><div class="bar"><i id="fill"></i></div><div class="label" id="label"></div></div>
+</div>
+<script>
+var stages=[[0,'Загрузка...'],[20,'Инициализация...'],[44,'Загрузка модулей...'],[66,'Проверка файлов...'],[84,'Запуск...']];
+var btn=document.getElementById('btn'),prog=document.getElementById('prog'),fill=document.getElementById('fill'),label=document.getElementById('label');
+var running=false;
+function setBg(n){document.body.style.backgroundImage="url('"+encodeURI(n)+"')";}
+function resetStart(){running=false;btn.style.display='block';prog.style.display='none';fill.style.width='0';}
+btn.addEventListener('click',function(){
+  if(running)return;running=true;
+  btn.style.display='none';prog.style.display='block';
+  var p=0;
+  var t=setInterval(function(){
+    p+=0.6+Math.random()*0.9;
+    if(p>=100){p=100;clearInterval(t);}
+    fill.style.width=p+'%';
+    if(p<100){
+      var s=stages[0];
+      for(var i=0;i<stages.length;i++){if(p>=stages[i][0])s=stages[i];}
+      label.textContent=s[1]+' '+Math.floor(p)+'%';
+    }else{
+      label.textContent='Готово ✓';
+      setTimeout(function(){if(window.Android)Android.ready();},500);
+    }
+  },60);
+});
+document.getElementById('gear').addEventListener('click',function(){if(window.Android)Android.settings();});
+</script>
+</body></html>
