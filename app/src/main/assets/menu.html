@@ -1,58 +1,131 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IPG Menu</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:transparent;overflow:hidden;font-family:Roboto,Arial,sans-serif;color:#fff}
-.wrap{padding:8px 10px 10px;height:100%;display:flex;flex-direction:column}
-.tabs{display:flex;gap:5px;margin-bottom:8px}
-.tab{flex:1;padding:8px 0;border-radius:16px;text-align:center;font-size:9.5px;font-weight:700;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
-.tab.on{background:linear-gradient(135deg,#6a7bf0,#a265d8);border-color:rgba(255,255,255,.55);box-shadow:0 0 12px rgba(140,110,240,.55)}
-#content{flex:1;overflow-y:auto}
-#content::-webkit-scrollbar{display:none}
-.row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);font-size:13px}
-.sw{width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);position:relative;transition:background .2s}
-.sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw.on{background:linear-gradient(135deg,#6a7bf0,#a265d8)}
-.sw.on::after{transform:translateX(18px)}
-.srow{padding:10px 12px;margin-bottom:6px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);font-size:13px}
-.srow input{width:100%;margin-top:8px;accent-color:#a07cf0}
-</style></head>
+:root{--bg:#050505;--bg2:#2a2a2a;--glass:rgba(20,20,20,.55);--line:rgba(255,255,255,.16);--tx:#f4f4f4;--mut:rgba(255,255,255,.5);--acc:#fff;--accTx:#000;--hov:rgba(255,255,255,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f2;--bg2:#bdbdbd;--glass:rgba(255,255,255,.55);--line:rgba(0,0,0,.18);--tx:#0a0a0a;--mut:rgba(0,0,0,.5);--acc:#000;--accTx:#fff;--hov:rgba(0,0,0,.07)}}
+:root[data-theme="light"]{--bg:#f2f2f2;--bg2:#bdbdbd;--glass:rgba(255,255,255,.55);--line:rgba(0,0,0,.18);--tx:#0a0a0a;--mut:rgba(0,0,0,.5);--acc:#000;--accTx:#fff;--hov:rgba(0,0,0,.07)}
+:root[data-theme="dark"]{--bg:#050505;--bg2:#2a2a2a;--glass:rgba(20,20,20,.55);--line:rgba(255,255,255,.16);--tx:#f4f4f4;--mut:rgba(255,255,255,.5);--acc:#fff;--accTx:#000;--hov:rgba(255,255,255,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);background:var(--bg2);opacity:.9}
+.o1{width:320px;height:320px;left:-60px;top:8%}.o2{width:380px;height:380px;right:-100px;bottom:5%}.o3{width:200px;height:200px;left:45%;top:60%;opacity:.5}
+#menu{position:absolute;left:50%;top:50%;width:min(94vw,440px);aspect-ratio:1/1;margin:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;transition:opacity .25s,transform .25s}
+#menu.hide{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.92)}
+header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;height:46px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
+header:active{cursor:grabbing}
+.logo{text-align:center;font-weight:800;letter-spacing:.45em;padding-left:.45em;font-size:15px}
+.wc{display:flex;gap:6px;justify-content:flex-end;padding-right:10px}
+.wc button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;font-size:14px;line-height:1}
+.wc button:hover{background:var(--acc);color:var(--accTx)}
+.body{flex:1;display:flex;min-height:0}
+nav{width:104px;border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;align-items:center;gap:8px;width:100%;padding:10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer;text-align:left;transition:.15s}
+nav button:hover{background:var(--hov);color:var(--tx)}
+nav button.on{background:var(--acc);color:var(--accTx);font-weight:600}
+nav svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;padding:14px;overflow-y:auto;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row:last-child{border:0}
+.sw{width:38px;height:22px;border-radius:12px;border:1px solid var(--line);background:var(--hov);position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw.on{background:var(--acc)}.sw.on::after{left:18px;background:var(--accTx)}
+.sl{display:flex;flex-direction:column;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sl div{display:flex;justify-content:space-between}.sl b{font-weight:500;color:var(--mut)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--acc);border:0;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:0}
+select,.btn{font:inherit;font-size:12.5px;color:var(--tx);background:var(--hov);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
+.btn:hover{background:var(--acc);color:var(--accTx)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+h4{margin:0 0 4px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.toast{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--acc);color:var(--accTx);padding:5px 12px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+#pill,#reopen{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;padding:10px 22px;border-radius:14px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);color:var(--tx);font:inherit;font-weight:700;letter-spacing:.35em;cursor:pointer}
+#reopen{letter-spacing:.05em;font-weight:500}
+#pill.show,#reopen.show{display:block}
+</style>
+</head>
 <body>
-<div class="wrap">
-  <div class="tabs" id="tabs"></div>
-  <div id="content"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div id="menu">
+  <header id="drag">
+    <span></span>
+    <div class="logo">IPG</div>
+    <div class="wc"><button id="min" title="Свернуть">–</button><button id="close" title="Закрыть полностью">×</button></div>
+  </header>
+  <div class="body">
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <div class="toast" id="toast"></div>
 </div>
+<button id="pill">IPG</button>
+<button id="reopen">Меню закрыто — открыть заново</button>
+
 <script>
-var data={
-  'AIM':[{t:'slider',n:'Aim FOV',max:300,v:90},{t:'tg',n:'Aim Silent'}],
-  'WALLHACK':[{t:'tg',n:'Box'},{t:'tg',n:'Name'},{t:'tg',n:'HP'},{t:'tg',n:'Gun'}],
-  'MORE':[{t:'tg',n:'Bhop'},{t:'tg',n:'Fly'},{t:'tg',n:'Eblan'}],
-  'SETTINGS':[{t:'tg',n:'Show FPS'},{t:'tg',n:'Vibration'}]
+const I={
+aim:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+wall:'<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+set:'<svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+cfg:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>'};
+const S={
+aim:{ic:'aim',t:'Aim',items:[['t','Включить Aim',1],['t','Silent aim',0],['t','Проверка видимости',1],['s','FOV',90,1,180,'°'],['s','Плавность',35,0,100,'%'],['sel','Цель',['Голова','Грудь','Ближайшая']],['t','Показывать FOV круг',1]]},
+wall:{ic:'wall',t:'Wallhack',items:[['t','Включить Wallhack',1],['t','Боксы',1],['t','Скелет',0],['t','Здоровье',1],['t','Имена',0],['s','Дистанция',250,50,1000,'м'],['sel','Стиль',['Обводка','Заливка','Углы']]]},
+set:{ic:'set',t:'Settings',items:[['t','Показывать FPS',0],['t','Звук кликов',1],['s','Прозрачность меню',100,40,100,'%'],['sel','Тема',['Авто','Тёмная','Светлая']],['sel','Клавиша меню',['Insert','Delete','F1']]]},
+cfg:{ic:'cfg',t:'More cfg',items:[['sel','Профиль',['Default','Legit','Rage','Custom']],['b']]}
 };
-var tabsEl=document.getElementById('tabs'),content=document.getElementById('content');
-function show(name){
-  Array.prototype.forEach.call(tabsEl.children,function(e){e.className='tab'+(e.textContent===name?' on':'');});
-  content.innerHTML='';
-  data[name].forEach(function(it){
-    var d=document.createElement('div');
-    if(it.t==='tg'){
-      d.className='row';
-      d.innerHTML='<span>'+it.n+'</span><div class="sw'+(it.on?' on':'')+'"></div>';
-      d.onclick=function(){it.on=!it.on;d.lastChild.className='sw'+(it.on?' on':'');};
-    }else{
-      d.className='srow';
-      d.innerHTML='<div>'+it.n+': <b>'+it.v+'</b></div><input type="range" min="0" max="'+it.max+'" value="'+it.v+'">';
-      var inp=d.querySelector('input'),b=d.querySelector('b');
-      inp.oninput=function(){it.v=inp.value;b.textContent=inp.value;};
-    }
-    content.appendChild(d);
+const nav=document.getElementById('nav'),main=document.getElementById('main'),menu=document.getElementById('menu');
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1400)};
+const st={};let cur='aim';
+function render(k){
+  cur=k;
+  nav.innerHTML=Object.entries(S).map(([id,v])=>`<button data-k="${id}" class="${id===k?'on':''}">${I[v.ic]}${v.t}</button>`).join('');
+  const v=S[k];let h=`<h4>${v.t}</h4>`;
+  v.items.forEach((it,i)=>{
+    const key=k+i;
+    if(it[0]==='t'){const on=key in st?st[key]:it[2];h+=`<div class="row"><span>${it[1]}</span><div class="sw ${on?'on':''}" data-t="${key}"></div></div>`}
+    if(it[0]==='s'){const val=key in st?st[key]:it[2];h+=`<div class="sl"><div><span>${it[1]}</span><b id="v${key}">${val}${it[5]}</b></div><input type="range" min="${it[3]}" max="${it[4]}" value="${val}" data-s="${key}" data-u="${it[5]}"></div>`}
+    if(it[0]==='sel'){h+=`<div class="row"><span>${it[1]}</span><select data-sel="${key}">${it[2].map(o=>`<option ${st[key]===o?'selected':''}>${o}</option>`).join('')}</select></div>`}
+    if(it[0]==='b'){h+=`<div class="btns"><button class="btn" data-a="save">Сохранить</button><button class="btn" data-a="load">Загрузить</button><button class="btn" data-a="reset">Сбросить</button></div>`}
   });
+  main.innerHTML=h;
 }
-Object.keys(data).forEach(function(n){
-  var t=document.createElement('div');t.className='tab';t.textContent=n;
-  t.onclick=function(){show(n);};tabsEl.appendChild(t);
-});
-show('AIM');
+nav.onclick=e=>{const b=e.target.closest('button');if(b)render(b.dataset.k)};
+main.onclick=e=>{
+  const t=e.target.closest('[data-t]');
+  if(t){const k=t.dataset.t,item=S[cur].items[+k.slice(cur.length)];st[k]=!(k in st?st[k]:item[2]);t.classList.toggle('on',!!st[k]);}
+  const a=e.target.closest('[data-a]');
+  if(a){toast({save:'Конфиг сохранён',load:'Конфиг загружен',reset:'Настройки сброшены'}[a.dataset.a]);if(a.dataset.a==='reset'){for(const k in st)delete st[k];render(cur)}}
+};
+main.oninput=e=>{
+  const s=e.target.dataset.s;
+  if(s){st[s]=+e.target.value;document.getElementById('v'+s).textContent=e.target.value+e.target.dataset.u}
+};
+main.onchange=e=>{
+  const k=e.target.dataset.sel;if(!k)return;st[k]=e.target.value;
+  if(e.target.value==='Тёмная')document.documentElement.dataset.theme='dark';
+  if(e.target.value==='Светлая')document.documentElement.dataset.theme='light';
+  if(e.target.value==='Авто')delete document.documentElement.dataset.theme;
+};
+// window controls
+const pill=document.getElementById('pill'),re=document.getElementById('reopen');
+const show=()=>{menu.classList.remove('hide');pill.classList.remove('show');re.classList.remove('show')};
+document.getElementById('min').onclick=()=>{menu.classList.add('hide');pill.classList.add('show')};
+document.getElementById('close').onclick=()=>{menu.classList.add('hide');pill.classList.remove('show');re.classList.add('show')};
+pill.onclick=show;re.onclick=show;
+addEventListener('keydown',e=>{if(e.key==='Insert'){menu.classList.contains('hide')?show():menu.classList.add('hide')}});
+// drag
+const dr=document.getElementById('drag');let d=null;
+dr.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=menu.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};dr.setPointerCapture(e.pointerId)});
+dr.addEventListener('pointermove',e=>{if(!d)return;menu.style.transform='none';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth,e.clientX-d.x))+'px';menu.style.top=Math.max(0,Math.min(innerHeight-menu.offsetHeight,e.clientY-d.y))+'px'});
+dr.addEventListener('pointerup',()=>d=null);
+render('aim');
 </script>
-</body></html>
+</body>
+</html>
