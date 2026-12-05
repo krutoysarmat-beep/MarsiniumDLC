@@ -110,7 +110,7 @@ class OverlayService : Service() {
             setPadding(dp(14), 0, dp(8), 0)
         }
         val title = TextView(this).apply {
-            text = "Marsinium"
+            text = "Arrow DLC"
             setTextColor(Color.WHITE)
             textSize = 15f
             typeface = Typeface.DEFAULT_BOLD
