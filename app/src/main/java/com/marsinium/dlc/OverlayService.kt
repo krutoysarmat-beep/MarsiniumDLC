@@ -89,7 +89,7 @@ class OverlayService : Service() {
         }
 
         val bubble = TextView(this).apply {
-            text = "M"
+            text = "A"
             setTextColor(Color.WHITE)
             textSize = 20f
             typeface = Typeface.DEFAULT_BOLD
