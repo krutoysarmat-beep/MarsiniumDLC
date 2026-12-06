@@ -131,7 +131,7 @@ fun tap() {
             settings.javaScriptEnabled = true
             addJavascriptInterface(Bridge(), "Android")
             loadUrl("file:///android_asset/menu.html")
-        }
+        }webView = web
 
         // Перетаскивание за верхнюю зону меню (кроме правых 100dp с кнопками)
         var sx = 0
