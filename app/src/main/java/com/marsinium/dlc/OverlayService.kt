@@ -28,7 +28,7 @@ class OverlayService : Service() {
     private var wm: WindowManager? = null
     private var host: FrameLayout? = null
     private var panel: LinearLayout? = null
-    private var bubble: TextView? = null
+    private var bubble: TextView? = null private var webView: WebView? = null
     private lateinit var params: WindowManager.LayoutParams
     private val ui = Handler(Looper.getMainLooper())
 
