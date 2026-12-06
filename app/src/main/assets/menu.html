@@ -153,6 +153,29 @@ dr.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const
 dr.addEventListener('pointermove',e=>{if(!d)return;menu.style.transform='none';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth,e.clientX-d.x))+'px';menu.style.top=Math.max(0,Math.min(innerHeight-menu.offsetHeight,e.clientY-d.y))+'px'});
 dr.addEventListener('pointerup',()=>d=null);
 render('aim');
-</script>
+</script>(function(){
+  var sel='button,.tab,.nav-item,[data-tab],.sw,.row';
+  var rippleSel='button,.tab,.nav-item,[data-tab],.sw';
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest&&e.target.closest(sel);
+    if(!el||el.tagName==='SELECT'||el.tagName==='INPUT')return;
+    el.classList.add('pressed');
+    if(el.matches(rippleSel)){
+      var r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2;
+      var d=document.createElement('span');
+      d.className='ripple';
+      d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+      el.appendChild(d);
+      setTimeout(function(){d.remove();},600);
+    }
+    if(window.Android&&Android.tap)Android.tap();
+  },{passive:true});
+  function up(){
+    var p=document.querySelectorAll('.pressed');
+    for(var i=0;i<p.length;i++)p[i].classList.remove('pressed');
+  }
+  document.addEventListener('pointerup',up);
+  document.addEventListener('pointercancel',up);
+})();
 </body>
   </html>
