@@ -134,7 +134,8 @@ class OverlayService : Service() {
 
         val web = WebView(this).apply {
             setBackgroundColor(Color.TRANSPARENT)
-            settings.javaScriptEnabled = true settings.domStorageEnabled = true
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
             addJavascriptInterface(Bridge(), "Android")
             loadUrl("file:///android_asset/menu.html")
         }
@@ -145,10 +146,10 @@ class OverlayService : Service() {
         var dtx = 0f
         var dty = 0f
         var dragging = false
-        web.setOnTouchListener { v, e ->
+        web.setOnTouchListener { _, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    dragging = e.y < dp(56) && e.x < v.width - dp(100)
+                    dragging = e.y < dp(48) && (e.x < dp(134) || e.x > dp(220))
                     if (dragging) {
                         dsx = params.x
                         dsy = params.y
