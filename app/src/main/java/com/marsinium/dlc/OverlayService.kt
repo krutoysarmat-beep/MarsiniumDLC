@@ -173,7 +173,7 @@ class OverlayService : Service() {
                 else -> dragging
             }
         }
-        p.addView(web, LinearLayout.LayoutParams(dp(300), dp(300)))
+        p.addView(web, LinearLayout.LayoutParams(dp(360), dp(320)))
 
         val h = FrameLayout(this)
         h.addView(p, FrameLayout.LayoutParams(-2, -2))
