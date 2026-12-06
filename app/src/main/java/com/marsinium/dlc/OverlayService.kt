@@ -1,5 +1,5 @@
 package com.marsinium.dlc
-import android.view.HapticFeedbackConstants
+
 import android.annotation.SuppressLint
 import android.app.Service
 import android.content.Intent
@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -28,7 +29,8 @@ class OverlayService : Service() {
     private var wm: WindowManager? = null
     private var host: FrameLayout? = null
     private var panel: LinearLayout? = null
-    private var bubble: TextView? = null private var webView: WebView? = null
+    private var bubble: TextView? = null
+    private var webView: WebView? = null
     private lateinit var params: WindowManager.LayoutParams
     private val ui = Handler(Looper.getMainLooper())
 
@@ -46,10 +48,7 @@ class OverlayService : Service() {
         fun close() {
             ui.post { stopSelf() }
         }
-@JavascriptInterface
-fun tap() {
-    ui.post { webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) }
-}
+
         @JavascriptInterface
         fun minimize() {
             ui.post {
@@ -57,6 +56,11 @@ fun tap() {
                 bubble?.visibility = View.VISIBLE
                 wm?.updateViewLayout(host, params)
             }
+        }
+
+        @JavascriptInterface
+        fun tap() {
+            ui.post { webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) }
         }
     }
 
@@ -70,8 +74,10 @@ fun tap() {
         v.setOnTouchListener { _, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    sx = params.x; sy = params.y
-                    tx = e.rawX; ty = e.rawY
+                    sx = params.x
+                    sy = params.y
+                    tx = e.rawX
+                    ty = e.rawY
                     moved = false
                     true
                 }
@@ -131,28 +137,30 @@ fun tap() {
             settings.javaScriptEnabled = true
             addJavascriptInterface(Bridge(), "Android")
             loadUrl("file:///android_asset/menu.html")
-        }webView = web
+        }
+        webView = web
 
-        // Перетаскивание за верхнюю зону меню (кроме правых 100dp с кнопками)
-        var sx = 0
-        var sy = 0
-        var tx = 0f
-        var ty = 0f
+        var dsx = 0
+        var dsy = 0
+        var dtx = 0f
+        var dty = 0f
         var dragging = false
         web.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
                     dragging = e.y < dp(56) && e.x < v.width - dp(100)
                     if (dragging) {
-                        sx = params.x; sy = params.y
-                        tx = e.rawX; ty = e.rawY
+                        dsx = params.x
+                        dsy = params.y
+                        dtx = e.rawX
+                        dty = e.rawY
                     }
                     dragging
                 }
                 MotionEvent.ACTION_MOVE -> {
                     if (dragging) {
-                        params.x = sx + (e.rawX - tx).toInt()
-                        params.y = sy + (e.rawY - ty).toInt()
+                        params.x = dsx + (e.rawX - dtx).toInt()
+                        params.y = dsy + (e.rawY - dty).toInt()
                         wm?.updateViewLayout(host, params)
                     }
                     dragging
@@ -191,18 +199,4 @@ fun tap() {
             y = dp(120)
         }
 
-        makeDraggable(b) {
-            b.visibility = View.GONE
-            p.visibility = View.VISIBLE
-            wm?.updateViewLayout(host, params)
-        }
-
-        manager.addView(h, params)
-    }
-
-    override fun onDestroy() {
-        host?.let { wm?.removeView(it) }
-        host = null
-        super.onDestroy()
-    }
-}
+        makeDragga
