@@ -199,4 +199,18 @@ class OverlayService : Service() {
             y = dp(120)
         }
 
-        makeDragga
+        makeDraggable(b) {
+            b.visibility = View.GONE
+            p.visibility = View.VISIBLE
+            wm?.updateViewLayout(host, params)
+        }
+
+        manager.addView(h, params)
+    }
+
+    override fun onDestroy() {
+        host?.let { wm?.removeView(it) }
+        host = null
+        super.onDestroy()
+    }
+}
