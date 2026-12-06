@@ -46,7 +46,10 @@ class OverlayService : Service() {
         fun close() {
             ui.post { stopSelf() }
         }
-
+@JavascriptInterface
+fun tap() {
+    ui.post { webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) }
+}
         @JavascriptInterface
         fun minimize() {
             ui.post {
