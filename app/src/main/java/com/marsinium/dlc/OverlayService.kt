@@ -134,7 +134,7 @@ class OverlayService : Service() {
 
         val web = WebView(this).apply {
             setBackgroundColor(Color.TRANSPARENT)
-            settings.javaScriptEnabled = true
+            settings.javaScriptEnabled = true settings.domStorageEnabled = true
             addJavascriptInterface(Bridge(), "Android")
             loadUrl("file:///android_asset/menu.html")
         }
