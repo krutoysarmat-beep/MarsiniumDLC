@@ -8,12 +8,15 @@ import android.graphics.PixelFormat
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.view.WindowManager
+import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -24,7 +27,10 @@ class OverlayService : Service() {
 
     private var wm: WindowManager? = null
     private var host: FrameLayout? = null
+    private var panel: LinearLayout? = null
+    private var bubble: TextView? = null
     private lateinit var params: WindowManager.LayoutParams
+    private val ui = Handler(Looper.getMainLooper())
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -33,6 +39,22 @@ class OverlayService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (host == null) createOverlay()
         return START_NOT_STICKY
+    }
+
+    inner class Bridge {
+        @JavascriptInterface
+        fun close() {
+            ui.post { stopSelf() }
+        }
+
+        @JavascriptInterface
+        fun minimize() {
+            ui.post {
+                panel?.visibility = View.GONE
+                bubble?.visibility = View.VISIBLE
+                wm?.updateViewLayout(host, params)
+            }
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -70,79 +92,81 @@ class OverlayService : Service() {
         }
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
+    @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
     private fun createOverlay() {
         val manager = getSystemService(WINDOW_SERVICE) as WindowManager
         wm = manager
 
-        val panel = LinearLayout(this).apply {
+        val p = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.argb(200, 44, 46, 66), Color.argb(180, 18, 18, 28))
-            ).apply {
+            background = GradientDrawable().apply {
                 cornerRadius = dp(26).toFloat()
-                setStroke(dp(1), Color.argb(130, 255, 255, 255))
+                setColor(Color.TRANSPARENT)
             }
             clipToOutline = true
             outlineProvider = ViewOutlineProvider.BACKGROUND
         }
+        panel = p
 
-        val bubble = TextView(this).apply {
+        val b = TextView(this).apply {
             text = "A"
             setTextColor(Color.WHITE)
             textSize = 20f
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             visibility = View.GONE
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(106, 123, 240), Color.rgb(162, 101, 216))
-            ).apply {
+            background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
+                setColor(Color.BLACK)
                 setStroke(dp(1), Color.argb(160, 255, 255, 255))
             }
         }
-
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), 0, dp(8), 0)
-        }
-        val title = TextView(this).apply {
-            text = "Arrow DLC"
-            setTextColor(Color.WHITE)
-            textSize = 15f
-            typeface = Typeface.DEFAULT_BOLD
-        }
-        header.addView(title, LinearLayout.LayoutParams(0, -1, 1f))
-
-        fun headBtn(label: String, onClick: () -> Unit) = TextView(this).apply {
-            text = label
-            setTextColor(Color.WHITE)
-            textSize = 16f
-            gravity = Gravity.CENTER
-            setOnClickListener { onClick() }
-        }
-
-        header.addView(headBtn("—") {
-            panel.visibility = View.GONE
-            bubble.visibility = View.VISIBLE
-            wm?.updateViewLayout(host, params)
-        }, LinearLayout.LayoutParams(dp(34), -1))
-        header.addView(headBtn("✕") { stopSelf() }, LinearLayout.LayoutParams(dp(34), -1))
-        panel.addView(header, LinearLayout.LayoutParams(dp(300), dp(38)))
+        bubble = b
 
         val web = WebView(this).apply {
             setBackgroundColor(Color.TRANSPARENT)
             settings.javaScriptEnabled = true
+            addJavascriptInterface(Bridge(), "Android")
             loadUrl("file:///android_asset/menu.html")
         }
-        panel.addView(web, LinearLayout.LayoutParams(dp(300), dp(262)))
+
+        // Перетаскивание за верхнюю зону меню (кроме правых 100dp с кнопками)
+        var sx = 0
+        var sy = 0
+        var tx = 0f
+        var ty = 0f
+        var dragging = false
+        web.setOnTouchListener { v, e ->
+            when (e.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    dragging = e.y < dp(56) && e.x < v.width - dp(100)
+                    if (dragging) {
+                        sx = params.x; sy = params.y
+                        tx = e.rawX; ty = e.rawY
+                    }
+                    dragging
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (dragging) {
+                        params.x = sx + (e.rawX - tx).toInt()
+                        params.y = sy + (e.rawY - ty).toInt()
+                        wm?.updateViewLayout(host, params)
+                    }
+                    dragging
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    val was = dragging
+                    dragging = false
+                    was
+                }
+                else -> dragging
+            }
+        }
+        p.addView(web, LinearLayout.LayoutParams(dp(300), dp(300)))
 
         val h = FrameLayout(this)
-        h.addView(panel, FrameLayout.LayoutParams(-2, -2))
-        h.addView(bubble, FrameLayout.LayoutParams(dp(54), dp(54)))
+        h.addView(p, FrameLayout.LayoutParams(-2, -2))
+        h.addView(b, FrameLayout.LayoutParams(dp(54), dp(54)))
         host = h
 
         val type = if (Build.VERSION.SDK_INT >= 26)
@@ -164,10 +188,9 @@ class OverlayService : Service() {
             y = dp(120)
         }
 
-        makeDraggable(header, null)
-        makeDraggable(bubble) {
-            bubble.visibility = View.GONE
-            panel.visibility = View.VISIBLE
+        makeDraggable(b) {
+            b.visibility = View.GONE
+            p.visibility = View.VISIBLE
             wm?.updateViewLayout(host, params)
         }
 
