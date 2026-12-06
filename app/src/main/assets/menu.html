@@ -154,6 +154,37 @@ dr.addEventListener('pointermove',e=>{if(!d)return;menu.style.transform='none';m
 dr.addEventListener('pointerup',()=>d=null);
 render('aim');
 </script>(function(){
+  var css=document.createElement('style');
+  css.textContent='html{transition:filter .3s}html.dark{filter:invert(1) hue-rotate(180deg)}';
+  document.head.appendChild(css);
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  var saved='auto';
+  try{saved=localStorage.getItem('theme')||'auto';}catch(e){}
+  function apply(){
+    var dark=saved==='dark'||(saved==='auto'&&mq&&mq.matches);
+    document.documentElement.classList.toggle('dark',dark);
+  }
+  function setup(){
+    var ss=document.querySelectorAll('select:not([data-t])');
+    for(var i=0;i<ss.length;i++){
+      var s=ss[i];
+      s.setAttribute('data-t','1');
+      s.innerHTML='<option value="auto">Авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option>';
+      s.value=saved;
+    }
+  }
+  document.addEventListener('change',function(e){
+    if(e.target.tagName==='SELECT'&&e.target.hasAttribute('data-t')){
+      saved=e.target.value;
+      try{localStorage.setItem('theme',saved);}catch(err){}
+      apply();
+    }
+  });
+  new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',apply);
+  setup();
+  apply();
+})();(function(){
   var sel='button,.tab,.nav-item,[data-tab],.sw,.row';
   var rippleSel='button,.tab,.nav-item,[data-tab],.sw';
   document.addEventListener('pointerdown',function(e){
