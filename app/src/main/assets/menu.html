@@ -10,7 +10,19 @@
     <button onclick="Android.close()">&#10005;</button>
   </div>
 </div>/title>
-<style>.top{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:48px;border-bottom:1px solid #ddd}
+<style>button,.tab,.nav-item,[data-tab],.sw{
+  position:relative;overflow:hidden;
+  -webkit-user-select:none;user-select:none;
+  transition:transform .14s cubic-bezier(.3,1.7,.5,1),background-color .2s,box-shadow .25s,opacity .2s;
+}
+.row{transition:transform .14s cubic-bezier(.3,1.7,.5,1),background-color .2s}
+.pressed{transform:scale(.94)}
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:rgba(120,110,255,.35);
+  transform:scale(0);animation:rip .55s ease-out forwards;
+}
+@keyframes rip{to{transform:scale(1);opacity:0}}.top{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:48px;border-bottom:1px solid #ddd}
 .name{font-size:16px;font-weight:700;letter-spacing:2px;color:#111}
 .btns{display:flex;gap:6px}
 .btns button{width:34px;height:34px;border:none;border-radius:50%;background:#eee;color:#111;font-size:15px}
