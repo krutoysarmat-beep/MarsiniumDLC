@@ -15,41 +15,5 @@ body{background:linear-gradient(180deg,#2a2a38,#0c0c10) center/cover no-repeat}
 @keyframes pulse{50%{box-shadow:0 0 34px rgba(160,110,240,.9)}}
 .prog{display:none;width:60%}
 .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#7a8bff,#c07af0)}
-.label{margin-top:8px;text-align:center;font-size:11px;color:rgba(255,255,255,.8)}
-</style></head>
-<body>
-<div class="shade"></div>
-<div class="gear" id="gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="6" stroke-width="2.2"/><circle cx="12" cy="12" r="8.8" stroke-width="2.4" stroke-dasharray="2.9 2.6"/><circle cx="12" cy="12" r="2.2" stroke-width="1.6"/></svg></div>
-<div class="title">Arrow DLC</div>
-<div class="slot">
-  <button class="start" id="btn">СТАРТ</button>
-  <div class="prog" id="prog"><div class="bar"><i id="fill"></i></div><div class="label" id="label"></div></div>
-</div>
-<script>
-var stages=[[0,'Загрузка...'],[20,'Инициализация...'],[44,'Загрузка модулей...'],[66,'Проверка файлов...'],[84,'Запуск...']];
-var btn=document.getElementById('btn'),prog=document.getElementById('prog'),fill=document.getElementById('fill'),label=document.getElementById('label');
-var running=false;
-function setBg(n){document.body.style.backgroundImage="url('"+encodeURI(n)+"')";}
-function resetStart(){running=false;btn.style.display='block';prog.style.display='none';fill.style.width='0';}
-btn.addEventListener('click',function(){
-  if(running)return;running=true;
-  btn.style.display='none';prog.style.display='block';
-  var p=0;
-  var t=setInterval(function(){
-    p+=0.6+Math.random()*0.9;
-    if(p>=100){p=100;clearInterval(t);}
-    fill.style.width=p+'%';
-    if(p<100){
-      var s=stages[0];
-      for(var i=0;i<stages.length;i++){if(p>=stages[i][0])s=stages[i];}
-      label.textContent=s[1]+' '+Math.floor(p)+'%';
-    }else{
-      label.textContent='Готово ✓';
-      setTimeout(function(){if(window.Android)Android.ready();},500);
-    }
-  },60);
-});
-document.getElementById('gear').addEventListener('click',function(){if(window.Android)Android.settings();});
-</script>
-</body></html>
+.bar i{display:
+ 
