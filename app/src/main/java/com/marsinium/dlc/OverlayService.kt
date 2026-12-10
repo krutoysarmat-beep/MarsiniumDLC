@@ -19,6 +19,7 @@ import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -137,6 +138,16 @@ class OverlayService : Service() {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             addJavascriptInterface(Bridge(), "Android")
+            webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    val g = try {
+                        assets.list("")?.firstOrNull { it.endsWith(".gif", true) }
+                    } catch (e: Exception) {
+                        null
+                    }
+                    if (g != null) view?.evaluateJavascript("setGif('$g')", null)
+                }
+            }
             loadUrl("file:///android_asset/menu.html")
         }
         webView = web
@@ -214,4 +225,4 @@ class OverlayService : Service() {
         host = null
         super.onDestroy()
     }
-}
+} 
