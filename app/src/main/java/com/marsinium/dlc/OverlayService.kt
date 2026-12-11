@@ -185,7 +185,9 @@ class OverlayService : Service() {
                 else -> dragging
             }
         }
-        p.addView(web, LinearLayout.LayoutParams(dp(360), dp(320)))
+        val menuW = minOf(dp(560), resources.displayMetrics.widthPixels - dp(16))
+val menuH = minOf(dp(300), resources.displayMetrics.heightPixels - dp(16))
+p.addView(web, LinearLayout.LayoutParams(menuW, menuH))
 
         val h = FrameLayout(this)
         h.addView(p, FrameLayout.LayoutParams(-2, -2))
