@@ -2,37 +2,42 @@
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <style>
-:root{--fg:#fff;--mut:rgba(255,255,255,.68);--line:rgba(255,255,255,.18);--pill:#fff;--pillfg:#111;--card:rgba(255,255,255,.16);--off:rgba(255,255,255,.28)}
+:root{--acc:#a5b4ff;--accfg:#12142a;--fg:#fff;--mut:rgba(255,255,255,.55);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.07)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;background:transparent;overflow:hidden;font-family:Roboto,Arial,sans-serif;color:var(--fg)}
-.app{position:relative;width:100%;height:100%;background:#17181c;border-radius:26px;overflow:hidden;transition:opacity .2s}
+.app{position:relative;width:100%;height:100%;background:#12131c;border-radius:22px;overflow:hidden;transition:opacity .2s}
 .gif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-.scrim{position:absolute;inset:0;background:#000;opacity:.45;display:none}
-.ui{position:relative;height:100%;display:flex;flex-direction:column}
-.top{height:48px;flex:none;display:flex;align-items:center;padding-left:14px;border-bottom:1px solid var(--line)}
-.name{width:118px;font-size:15px;font-weight:800;letter-spacing:1.5px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.btns{display:flex;gap:6px;margin-left:8px}
-.btns button{width:32px;height:32px;border:none;border-radius:50%;background:var(--card);color:var(--fg);font-size:14px}
-.main{flex:1;display:flex;min-height:0}
-.side{width:118px;flex:none;border-right:1px solid var(--line);padding:10px 6px;display:flex;flex-direction:column;gap:6px}
-.nav{display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;font-size:13px;color:var(--mut);white-space:nowrap}
-.nav svg{width:18px;height:18px;flex:none}
-.nav.on{background:var(--pill);color:var(--pillfg)}
-.content{flex:1;padding:10px 14px;overflow-y:auto;min-width:0}
-.content::-webkit-scrollbar{display:none}
-.h{font-size:11px;letter-spacing:3px;color:var(--mut);margin-bottom:4px;text-transform:uppercase}
-.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-.srow{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.scrim{position:absolute;inset:0;background:#0a0b14;opacity:.6;display:none}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding:10px;gap:10px}
+.top{height:44px;flex:none;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--acc);color:var(--accfg);font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center}
+.title{padding:10px 20px;border-radius:13px;background:var(--acc);color:var(--accfg);font-weight:700;font-size:14px}
+.name{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--mut);white-space:nowrap}
+.sp{flex:1}
+.btn{width:36px;height:36px;border:none;border-radius:50%;background:var(--card);color:var(--fg);font-size:14px}
+.body{flex:1;display:flex;gap:10px;min-height:0}
+.rail{width:56px;flex:none;border-radius:16px;background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px}
+.nav{height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.nav svg{width:22px;height:22px}
+.nav.on{background:var(--acc);color:var(--accfg)}
+.card{border-radius:16px;background:var(--card);padding:10px 14px;overflow-y:auto;min-width:0}
+.card::-webkit-scrollbar{display:none}
+.left{flex:1.25}
+.right{flex:1;display:none}
+.h{font-size:11px;letter-spacing:3px;color:var(--mut);margin:2px 0 6px;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:12px;padding:11px 6px;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.cb{width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.35);flex:none;position:relative;transition:background .15s,border-color .15s}
+.cb.on{background:var(--acc);border-color:var(--acc)}
+.cb.on::after{content:'';position:absolute;left:6px;top:1px;width:6px;height:11px;border:solid var(--accfg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.srow{padding:10px 2px 14px;font-size:14px;font-weight:600}
 .srow .t{display:flex;justify-content:space-between}
-.srow input{width:100%;margin-top:8px;accent-color:#fff}
-.sw{width:44px;height:26px;border-radius:13px;background:var(--off);position:relative;flex:none;transition:background .2s}
-.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s,background .2s}
-.sw.on{background:#fff}
-.sw.on::after{transform:translateX(18px);background:#111}
-button,.nav,.sw,.row{position:relative;overflow:hidden;transition:transform .14s cubic-bezier(.3,1.7,.5,1),background-color .2s,color .2s}
-.pressed{transform:scale(.94)}
+.srow .t b{color:var(--acc)}
+.srow input{width:100%;margin-top:10px;accent-color:var(--acc)}
+.nav,.row,.btn{position:relative;overflow:hidden;transition:transform .14s cubic-bezier(.3,1.7,.5,1),background-color .2s,color .2s}
+.pressed{transform:scale(.95)}
 .row.pressed{transform:scale(.98)}
-.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .55s ease-out forwards}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(165,180,255,.4);transform:scale(0);animation:rip .55s ease-out forwards}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 .fade{animation:fd .25s ease-out}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -44,24 +49,28 @@ button,.nav,.sw,.row{position:relative;overflow:hidden;transition:transform .14s
   <div class="scrim" id="scrim"></div>
   <div class="ui">
     <div class="top">
+      <div class="logo">A</div>
+      <div class="title" id="title">Aim</div>
       <div class="name">Arrow DLC</div>
-      <div class="btns">
-        <button onclick="if(window.Android)Android.minimize()">&#8212;</button>
-        <button onclick="if(window.Android)Android.close()">&#10005;</button>
-      </div>
+      <div class="sp"></div>
+      <button class="btn" onclick="if(window.Android)Android.minimize()">&#8212;</button>
+      <button class="btn" onclick="if(window.Android)Android.close()">&#10005;</button>
     </div>
-    <div class="main">
-      <div class="side" id="side"></div>
-      <div class="content" id="content"></div>
+    <div class="body">
+      <div class="rail" id="rail"></div>
+      <div class="card left" id="left"></div>
+      <div class="card right" id="right"></div>
     </div>
   </div>
 </div>
 <script>
-var sound=true,audio=null,dim=45;
+var sound=true,audio=null,dim=60;
 var gifEl=document.getElementById('gif');
 var scrim=document.getElementById('scrim');
-var side=document.getElementById('side');
-var content=document.getElementById('content');
+var rail=document.getElementById('rail');
+var left=document.getElementById('left');
+var right=document.getElementById('right');
+var titleEl=document.getElementById('title');
 
 function ld(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
 function sv(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -72,52 +81,57 @@ function setGif(n){
 }
 
 try{
-  dim=+ld('dim',45);
+  dim=+ld('dim',60);
   scrim.style.opacity=dim/100;
 
   var ICON={
     aim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
     eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-    set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
-    dir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
+    dir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'
   };
 
   var TABS=[
     {id:'Aim',icon:ICON.aim,items:[
-      {t:'slider',n:'Aim FOV',min:0,max:300,v:90},
-      {t:'tg',n:'Aim Silent',on:false}]},
+      {t:'tg',n:'Aim Silent',on:false},
+      {t:'slider',n:'Aim FOV',min:0,max:300,v:90}]},
     {id:'Wallhack',icon:ICON.eye,items:[
       {t:'tg',n:'Box',on:false},{t:'tg',n:'Name',on:false},
       {t:'tg',n:'HP',on:false},{t:'tg',n:'Gun',on:false}]},
+    {id:'More cfg',icon:ICON.dir,items:[
+      {t:'tg',n:'Bhop',on:false},{t:'tg',n:'Fly',on:false},{t:'tg',n:'Eblan',on:false}]},
     {id:'Settings',icon:ICON.set,items:[
       {t:'tg',n:'Показывать FPS',on:false},
       {t:'tg',n:'Звук кликов',on:true,cb:function(v){sound=v;}},
       {t:'slider',n:'Прозрачность меню',min:30,max:100,v:100,suf:'%',cb:function(v){document.getElementById('app').style.opacity=v/100;}},
-      {t:'slider',n:'Затемнение фона',min:0,max:85,v:dim,suf:'%',cb:function(v){dim=v;sv('dim',v);scrim.style.opacity=v/100;}}]},
-    {id:'More cfg',icon:ICON.dir,items:[
-      {t:'tg',n:'Bhop',on:false},{t:'tg',n:'Fly',on:false},{t:'tg',n:'Eblan',on:false}]}
+      {t:'slider',n:'Затемнение фона',min:0,max:90,v:dim,suf:'%',cb:function(v){dim=v;sv('dim',v);scrim.style.opacity=v/100;}}]}
   ];
 
   var show=function(i){
     var tab=TABS[i];
-    var navs=side.children;
+    var navs=rail.children;
     for(var k=0;k<navs.length;k++){navs[k].className='nav'+(k===i?' on':'');}
-    content.innerHTML='';
+    titleEl.textContent=tab.id;
+    left.innerHTML='';
+    right.innerHTML='';
     var h=document.createElement('div');
-    h.className='h fade';
+    h.className='h';
     h.textContent=tab.id;
-    content.appendChild(h);
+    left.appendChild(h);
+    var hasS=false;
     tab.items.forEach(function(it){
       var d=document.createElement('div');
       if(it.t==='tg'){
         d.className='row fade';
-        d.innerHTML='<span>'+it.n+'</span><div class="sw'+(it.on?' on':'')+'"></div>';
+        d.innerHTML='<div class="cb'+(it.on?' on':'')+'"></div><span>'+it.n+'</span>';
         d.onclick=function(){
           it.on=!it.on;
-          d.lastChild.className='sw'+(it.on?' on':'');
+          d.firstChild.className='cb'+(it.on?' on':'');
           if(it.cb)it.cb(it.on);
         };
+        left.appendChild(d);
       }else{
+        hasS=true;
         d.className='srow fade';
         var suf=it.suf||'';
         d.innerHTML='<div class="t"><span>'+it.n+'</span><b>'+it.v+suf+'</b></div><input type="range" min="'+it.min+'" max="'+it.max+'" value="'+it.v+'">';
@@ -128,21 +142,28 @@ try{
           b.textContent=inp.value+suf;
           if(it.cb)it.cb(it.v);
         };
+        right.appendChild(d);
       }
-      content.appendChild(d);
     });
+    if(hasS){
+      var h2=document.createElement('div');
+      h2.className='h';
+      h2.textContent='Параметры';
+      right.insertBefore(h2,right.firstChild);
+    }
+    right.style.display=hasS?'block':'none';
   };
 
   TABS.forEach(function(t,i){
     var n=document.createElement('div');
     n.className='nav';
-    n.innerHTML=t.icon+'<span>'+t.id+'</span>';
+    n.innerHTML=t.icon;
     n.onclick=function(){show(i);};
-    side.appendChild(n);
+    rail.appendChild(n);
   });
   show(0);
 }catch(e){
-  content.innerHTML='<div class="err">Ошибка: '+e.message+'</div>';
+  left.innerHTML='<div class="err">Ошибка: '+e.message+'</div>';
 }
 
 function beep(){
@@ -157,8 +178,8 @@ function beep(){
 }
 
 (function(){
-  var sel='button,.nav,.sw,.row';
-  var rip='button,.nav,.sw';
+  var sel='.btn,.nav,.row';
+  var rip='.btn,.nav';
   document.addEventListener('pointerdown',function(e){
     var el=e.target.closest&&e.target.closest(sel);
     if(!el)return;
