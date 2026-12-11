@@ -157,7 +157,7 @@ class OverlayService : Service() {
         var dtx = 0f
         var dty = 0f
         var dragging = false
-        web.setOnTouchListener { _, e ->
+        web.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
                     dragging = e.y < dp(48) && (e.x < dp(134) || e.x > dp(220))
