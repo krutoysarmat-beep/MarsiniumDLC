@@ -14,17 +14,17 @@ class LoaderBridge(private val act: LoaderActivity) {
 
     @JavascriptInterface
     fun hasKey(): Boolean {
-        if (prefs().getBoolean("auth", false)) authed = true
+        if (prefs().getBoolean("remember", false)) authed = true
         return authed
     }
 
     @JavascriptInterface
-    fun checkKey(k: String): Boolean {
+    fun checkKey(k: String, remember: Boolean): Boolean {
         val v = k.trim()
         val ok = v.equals("admin", true) || v.equals("админ", true)
         if (ok) {
             authed = true
-            prefs().edit().putBoolean("auth", true).apply()
+            prefs().edit().putBoolean("remember", remember).apply()
         }
         return ok
     }
