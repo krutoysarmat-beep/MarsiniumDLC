@@ -160,7 +160,7 @@ class OverlayService : Service() {
         web.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    dragging = e.y < dp(48) && (e.x < dp(134) || e.x > dp(220))
+                    dragging = e.y < dp(56) && e.x < v.width - dp(100) && (e.x < dp(134) || e.x > dp(220))
                     if (dragging) {
                         dsx = params.x
                         dsy = params.y
