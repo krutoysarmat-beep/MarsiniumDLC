@@ -15,9 +15,39 @@ import android.widget.Toast
 
 class LoaderActivity : Activity() {
 
+    companion object {
+        // Нужный ключ. Чтобы сменить, поменяйте слово в кавычках.
+        private const val KEY = "admin"
+        private const val KEY_RU = "админ"
+        // true: после первого входа ключ запоминается. false: просить при каждом запуске.
+        private const val REMEMBER = true
+    }
+
     private lateinit var web: WebView
 
+    @Volatile
+    private var authed = false
+
+    private fun prefs() = getSharedPreferences("arrow", MODE_PRIVATE)
+
     inner class Bridge {
+        @JavascriptInterface
+        fun hasKey(): Boolean {
+            if (REMEMBER && prefs().getBoolean("auth", false)) authed = true
+            return authed
+        }
+
+        @JavascriptInterface
+        fun checkKey(k: String): Boolean {
+            val v = k.trim()
+            val ok = v.equals(KEY, ignoreCase = true) || v.equals(KEY_RU, ignoreCase = true)
+            if (ok) {
+                authed = true
+                if (REMEMBER) prefs().edit().putBoolean("auth", true).apply()
+            }
+            return ok
+        }
+
         @JavascriptInterface
         fun ready() {
             runOnUiThread { openMenu() }
@@ -32,6 +62,10 @@ class LoaderActivity : Activity() {
     }
 
     private fun openMenu() {
+        if (!authed) {
+            web.evaluateJavascript("resetStart()", null)
+            return
+        }
         if (Settings.canDrawOverlays(this)) {
             startService(Intent(this, OverlayService::class.java))
             finish()
@@ -71,11 +105,3 @@ class LoaderActivity : Activity() {
                     }
                 } catch (e: Exception) {
                     null
-                }
-                if (img != null) view?.evaluateJavascript("setBg('$img')", null)
-            }
-        }
-        web.loadUrl("file:///android_asset/loader.html")
-        setContentView(web)
-    }
-}
