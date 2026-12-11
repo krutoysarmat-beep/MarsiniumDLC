@@ -29,6 +29,7 @@ class OverlayService : Service() {
 
     private var wm: WindowManager? = null
     private var host: FrameLayout? = null
+    private var mark: View? = null
     private var panel: LinearLayout? = null
     private var bubble: TextView? = null
     private var webView: WebView? = null
@@ -102,6 +103,52 @@ class OverlayService : Service() {
         }
     }
 
+    private fun buildWatermark(): LinearLayout {
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(dp(5), dp(5), dp(10), dp(5))
+        row.background = GradientDrawable().apply {
+            cornerRadius = dp(14).toFloat()
+            setColor(Color.argb(205, 18, 19, 28))
+            setStroke(dp(1), Color.argb(50, 255, 255, 255))
+        }
+
+        val logo = TextView(this)
+        logo.text = "A"
+        logo.setTextColor(Color.rgb(18, 20, 42))
+        logo.textSize = 15f
+        logo.typeface = Typeface.DEFAULT_BOLD
+        logo.gravity = Gravity.CENTER
+        logo.background = GradientDrawable().apply {
+            cornerRadius = dp(9).toFloat()
+            setColor(Color.rgb(165, 180, 255))
+        }
+        row.addView(logo, LinearLayout.LayoutParams(dp(28), dp(28)))
+
+        val version = TextView(this)
+        version.text = "Arrow 1.1.0"
+        version.setTextColor(Color.rgb(18, 20, 42))
+        version.textSize = 12f
+        version.typeface = Typeface.DEFAULT_BOLD
+        version.gravity = Gravity.CENTER
+        version.setPadding(dp(10), dp(4), dp(10), dp(4))
+        version.background = GradientDrawable().apply {
+            cornerRadius = dp(10).toFloat()
+            setColor(Color.rgb(165, 180, 255))
+        }
+        row.addView(version, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(6) })
+
+        val admin = TextView(this)
+        admin.text = "admin"
+        admin.setTextColor(Color.WHITE)
+        admin.textSize = 12f
+        admin.typeface = Typeface.DEFAULT_BOLD
+        row.addView(admin, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(10) })
+
+        return row
+    }
+
     @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
     private fun createOverlay() {
         val manager = getSystemService(WINDOW_SERVICE) as WindowManager
@@ -160,7 +207,7 @@ class OverlayService : Service() {
         web.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    dragging = e.y < dp(56) && e.x < v.width - dp(100) && (e.x < dp(134) || e.x > dp(220))
+                    dragging = e.y < dp(56) && e.x < v.width - dp(100)
                     if (dragging) {
                         dsx = params.x
                         dsy = params.y
@@ -186,8 +233,8 @@ class OverlayService : Service() {
             }
         }
         val menuW = minOf(dp(560), resources.displayMetrics.widthPixels - dp(16))
-val menuH = minOf(dp(300), resources.displayMetrics.heightPixels - dp(16))
-p.addView(web, LinearLayout.LayoutParams(menuW, menuH))
+        val menuH = minOf(dp(300), resources.displayMetrics.heightPixels - dp(16))
+        p.addView(web, LinearLayout.LayoutParams(menuW, menuH))
 
         val h = FrameLayout(this)
         h.addView(p, FrameLayout.LayoutParams(-2, -2))
@@ -220,11 +267,30 @@ p.addView(web, LinearLayout.LayoutParams(menuW, menuH))
         }
 
         manager.addView(h, params)
+
+        val mk = buildWatermark()
+        val mp = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            type,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                    or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                    or WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            x = dp(10)
+            y = dp(8)
+        }
+        mark = mk
+        manager.addView(mk, mp)
     }
 
     override fun onDestroy() {
         host?.let { wm?.removeView(it) }
+        mark?.let { wm?.removeView(it) }
         host = null
+        mark = null
         super.onDestroy()
     }
-} 
+}
